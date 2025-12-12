@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technova Solutions | Empowering Digital Transformation</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* --- GLOBAL STYLES --- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5 {
+      letter-spacing: 0.5px;
+    }
+
+   
+    /* --- HERO SECTION --- */
+    .hero {
+      background: linear-gradient(135deg, #6C63FF 40%, #8C82FF 100%);
+      color: white;
+      text-align: center;
+      padding: 130px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      left: -150px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      animation: floatCircle 6s infinite alternate ease-in-out;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -120px;
+      right: -120px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      animation: floatCircle 8s infinite alternate ease-in-out;
+    }
+    @keyframes floatCircle {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(30px); }
+    }
+
+    .hero h1 {
+      font-weight: 700;
+      font-size: 3.2rem;
+      line-height: 1.3;
+      animation: fadeInUp 1.2s ease;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 750px;
+      margin: 20px auto;
+      opacity: 0.9;
+      animation: fadeInUp 1.6s ease;
+    }
+    @keyframes fadeInUp {
+      0% {opacity: 0; transform: translateY(30px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    .hero .btn-main {
+      margin-top: 25px;
+      background: white;
+      color: #6C63FF;
+      border-radius: 50px;
+      font-weight: 600;
+      padding: 12px 35px;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.4s ease;
+    }
+    .hero .btn-main:hover {
+      background: #f0f0f0;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* --- WHY CHOOSE US --- */
+    .why-choose {
+      background: #f9f8ff;
+      padding: 90px 0;
+      position: relative;
+    }
+    .why-choose::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: linear-gradient(to bottom, #6C63FF 0%, transparent 100%);
+      opacity: 0.05;
+    }
+    .why-choose h2 {
+      color: #6C63FF;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .choose-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 25px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      height: 100%;
+    }
+    .choose-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(108,99,255,0.2);
+    }
+    .choose-card i {
+      font-size: 2.8rem;
+      color: #6C63FF;
+      margin-bottom: 20px;
+      transition: transform 0.4s ease;
+    }
+    .choose-card:hover i {
+      transform: rotate(10deg) scale(1.2);
+    }
+    .choose-card h5 {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    .choose-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+      /* ---------- NAVBAR ---------- */
+    .navbar-custom{
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(25,23,61,0.05);
+      transition: all .3s ease;
+    }
+    .navbar-brand{
+      font-weight:700;
+      color:var(--purple);
+      letter-spacing:1px;
+      font-size:1.25rem;
+    }
+    .nav-link{
+      color:#333 !important;
+      font-weight:500;
+      transition:color .25s, transform .25s;
+    }
+    .nav-link:hover{ color:var(--purple); transform:translateY(-2px); }
+    .btn-cta{
+      background: linear-gradient(90deg,var(--purple),var(--purple-dark));
+      color:#fff;
+      border-radius:40px;
+      padding:10px 20px;
+      box-shadow: 0 8px 22px rgba(108,99,255,0.18);
+      transition:transform .25s, box-shadow .25s;
+      border:none;
+    }
+    .btn-cta:hover{ transform:translateY(-3px); box-shadow:0 12px 32px rgba(108,99,255,0.25); }
+
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.3rem; }
+      .choose-card { margin-bottom: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+   <!-- ✅ NEXORA IT SOLUTIONS NAVBAR WITH FUNCTIONAL WHATSAPP QUOTE FORM -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/906/906349.png" alt="Nexora Logo" class="me-2" style="height:32px;">
+      <span>Technova <span class="brand-highlight"> Solutions</span></span>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nexoraNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="nexoraNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <button class="btn btn-purple px-4 py-2" data-bs-toggle="modal" data-bs-target="#quoteModal">Get in Touch</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ GET A QUOTE MODAL -->
+<div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content quote-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold text-purple" id="quoteModalLabel">Get in Touch</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="quoteForm">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="q_name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="q_email" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Company Name (Optional)</label>
+            <input type="text" id="q_company" class="form-control" placeholder="Your company name">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Project Type</label>
+            <select id="q_type" class="form-select" required>
+              <option value="" disabled selected>Select project type</option>
+              <option>Website Development</option>
+              <option>Mobile App Development</option>
+              <option>UI/UX Design</option>
+              <option>Cloud & Hosting</option>
+              <option>Other IT Services</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Project Details</label>
+            <textarea id="q_message" class="form-control" rows="4" placeholder="Tell us briefly about your project" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-purple w-100 py-2">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ STYLES -->
+<style>
+:root {
+  --purple: #6C63FF;
+  --dark-purple: #4e47c2;
+}
+.navbar {
+  background: white;
+  transition: all 0.3s ease;
+}
+.navbar.scrolled {
+  background: rgba(255,255,255,0.98);
+  box-shadow: 0 4px 15px rgba(108,99,255,0.1);
+  backdrop-filter: blur(10px);
+}
+.navbar-brand { font-size: 1.25rem; text-transform: uppercase; color: #333 !important; }
+.brand-highlight { color: var(--purple); }
+.nav-link {
+  color: #555 !important; font-weight: 500; margin: 0 8px; position: relative;
+}
+.nav-link::after {
+  content:""; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--purple);
+  transition: all .3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width:100%; }
+.nav-link:hover { color: var(--purple) !important; }
+.nav-link.active { color: var(--purple) !important; font-weight:600; }
+
+.btn-purple {
+  background: var(--purple); color: white; border-radius: 50px; font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-purple:hover {
+  background: var(--dark-purple);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108,99,255,0.3);
+}
+
+/* Modal Design */
+.quote-modal {
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(108,99,255,0.2);
+  overflow: hidden;
+  animation: fadeInUp .6s ease;
+}
+.quote-modal .modal-body { padding: 30px; }
+.quote-modal .form-control, .quote-modal .form-select {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+}
+.quote-modal .form-control:focus, .quote-modal .form-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 8px rgba(108,99,255,0.3);
+}
+.quote-modal textarea { resize: none; }
+@keyframes fadeInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Navbar Toggler */
+.navbar-toggler { border: none; background: transparent; }
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(108,99,255,0.8)' stroke-width='3' stroke-linecap='round' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
+}
+</style>
+
+<!-- ✅ JAVASCRIPT -->
+<script>
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector(".navbar");
+  if (window.scrollY > 50) nav.classList.add("scrolled");
+  else nav.classList.remove("scrolled");
+});
+
+document.querySelector("#quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  // Collect user input
+  const name = document.querySelector("#q_name").value.trim();
+  const email = document.querySelector("#q_email").value.trim();
+  const company = document.querySelector("#q_company").value.trim();
+  const type = document.querySelector("#q_type").value.trim();
+  const message = document.querySelector("#q_message").value.trim();
+
+  // Replace with your WhatsApp number
+  const phoneNumber = "923001234567"; 
+
+  // Format WhatsApp message
+  const text = 
+`*New Quote Request from Nexora IT Solutions Website*
+👤 *Name:* ${name}
+📧 *Email:* ${email}
+🏢 *Company:* ${company || "N/A"}
+🧩 *Project Type:* ${type}
+💬 *Details:* ${message}`;
+
+  const encodedText = encodeURIComponent(text);
+  const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+
+  // Open WhatsApp
+  window.open(whatsappURL, "_blank");
+
+  // Close modal
+  const modal = bootstrap.Modal.getInstance(document.querySelector("#quoteModal"));
+  modal.hide();
+
+  // Reset form
+  e.target.reset();
+});
+</script>
+
+        
+  <!-- HERO SECTION -->
+<!-- ✅ HERO SECTION -->
+<section class="hero-section d-flex align-items-center justify-content-center text-center">
+  <div class="hero-overlay"></div>
+  <canvas id="particles"></canvas>
+  <div class="container position-relative" data-aos="fade-up">
+    <h1 class="hero-title mb-3">
+      Empowering <span class="text-gradient">Digital Transformation</span>
+    </h1>
+    <p class="hero-subtitle mb-4">
+      Technova Solutions delivers advanced, scalable, and intelligent digital systems — 
+      helping businesses innovate faster and grow smarter.
+    </p>
+    <div class="hero-buttons">
+      <a href="about.html" class="btn btn-outline-light btn-lg me-3 px-4 py-2">Learn More</a>
+      <a href="#services" class="btn btn-primary btn-lg px-4 py-2">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ STYLES -->
+<style>
+.hero-section {
+  position: relative;
+  height: 95vh;
+  background: url('https://cdn.pixabay.com/photo/2024/08/03/20/18/ai-generated-8943001_640.jpg') center/cover no-repeat;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, rgba(18, 5, 40, 0.85), rgba(55, 20, 120, 0.7));
+  backdrop-filter: blur(1.5px);
+  z-index: 1;
+}
+
+/* Particle canvas layer */
+#particles {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-title {
+  font-size: 3.1rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #a995ff, #6c63ff, #b6a1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: #ddd;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.hero-buttons .btn-primary {
+  background: linear-gradient(90deg, #6c63ff, #9b87ff);
+  border: none;
+  box-shadow: 0 0 15px rgba(150, 120, 255, 0.3);
+  transition: all 0.3s ease;
+}
+.hero-buttons .btn-primary:hover {
+  background: linear-gradient(90deg, #8b80ff, #b49dff);
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(150, 120, 255, 0.5);
+}
+.hero-buttons .btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #b6a1ff;
+  transform: translateY(-3px);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.3rem; }
+  .hero-subtitle { font-size: 1rem; }
+  .hero-section { height: 85vh; }
+}
+</style>
+
+<!-- ✅ PARTICLE ANIMATION SCRIPT -->
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particlesArray = [];
+const colors = ["#b6a1ff", "#8c7aff", "#d3c5ff", "#6c63ff"];
+
+function initParticles() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particlesArray = [];
+  for (let i = 0; i < 80; i++) {
+    particlesArray.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.4,
+      speedY: (Math.random() - 0.5) * 0.4,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particlesArray.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    p.x += p.speedX;
+    p.y += p.speedY;
+    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+  });
+  requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize", initParticles);
+initParticles();
+animateParticles();
+</script>
+
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-choose" id="why">
+    <div class="container">
+      <h2 data-aos="fade-up">Why Choose Us</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="choose-card text-center">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h5>Innovative Solutions</h5>
+            <p>We craft modern IT strategies and digital products using next-gen technologies, ensuring innovation at every level of your business.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="choose-card text-center">
+            <i class="fa-solid fa-user-shield"></i>
+            <h5>Trusted Expertise</h5>
+            <p>Our team of certified experts brings years of experience, technical mastery, and industry insights for delivering reliable, secure solutions.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="choose-card text-center">
+            <i class="fa-solid fa-headset"></i>
+            <h5>24/7 Support</h5>
+            <p>Our dedicated support team ensures your systems stay optimized and your business continues to run without interruption, day or night.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+
+
+<!-- SERVICES SECTION -->
+<section id="services" class="services py-5" style="background:#f8f8ff;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-purple" data-aos="fade-up">Our Core Services</h2>
+      <p class="text-muted" data-aos="fade-up" data-aos-delay="100">
+        Delivering innovation and excellence across every digital dimension.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Service 1 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h5>Web & App Development</h5>
+          <p>From responsive websites to scalable mobile apps, we craft digital experiences that engage and perform seamlessly.</p>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-cloud"></i>
+          </div>
+          <h5>Cloud & DevOps</h5>
+          <p>Optimize, automate, and scale your business with reliable cloud architectures and continuous delivery pipelines.</p>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h5>Cybersecurity Solutions</h5>
+          <p>Protect your business with proactive, multi-layered security systems and real-time threat monitoring.</p>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="400">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <h5>AI & Data Analytics</h5>
+          <p>Transform raw data into actionable insights with AI-powered analytics that accelerate decision-making.</p>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="500">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h5>UI/UX Design</h5>
+          <p>Delivering clean, modern interfaces that create seamless user journeys and lasting impressions.</p>
+        </div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="600">
+        <div class="service-card text-center p-4 h-100">
+          <div class="icon-box">
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <h5>IT Infrastructure Management</h5>
+          <p>End-to-end management of networks, systems, and software to keep your operations smooth and efficient.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
+  <a href="services.html" class="btn btn-explore px-4 py-2">
+    Explore More Services <i class="fa-solid fa-arrow-right ms-2"></i>
+  </a>
+</div>
+
+<style>
+  .btn-explore {
+    background: linear-gradient(135deg, #6C63FF, #9A8FFF);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 18px rgba(108,99,255,0.3);
+  }
+  .btn-explore:hover {
+    background: linear-gradient(135deg, #5b52e7, #8476ff);
+    box-shadow: 0 8px 25px rgba(108,99,255,0.45);
+    transform: translateY(-3px);
+    color: #fff;
+  }
+</style>
+
+</section>
+
+<style>
+  /* Purple Text Helper */
+  .text-purple { color: #6C63FF; }
+
+  /* ABOUT SECTION */
+  #about {
+    background-color: #fff;
+  }
+  #about p {
+    line-height: 1.7;
+  }
+  #about img {
+    border: 5px solid #f0f0ff;
+  }
+
+  /* SERVICES SECTION */
+  .service-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(108,99,255,0.25);
+  }
+  .icon-box {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #6C63FF, #9A8FFF);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px auto;
+    transition: all 0.4s ease;
+  }
+  .service-card:hover .icon-box {
+    transform: rotate(10deg) scale(1.1);
+  }
+  .service-card h5 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .service-card p {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #about h2 { text-align: center; }
+    #about p { text-align: center; }
+    #about .btn-main { display: block; margin: 0 auto; }
+  }
+</style>
+
+
+<!-- ✅ PART 4: SOLUTIONS / POSTERS SECTION -->
+<section class="solutions-section py-5" id="solutions" style="background:#fff;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3 text-purple">Our Solutions</h2>
+    <p class="text-muted mb-5">Reimagining technology through innovation and creativity.</p>
+
+    <div class="row g-4">
+      <!-- Poster 1 -->
+      <div class="col-md-6">
+        <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80');">
+          <div class="overlay">
+            <h4>Digital Transformation</h4>
+            <p>Empowering enterprises with scalable, future-ready digital solutions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poster 2 -->
+      <div class="col-md-6">
+        <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80');">
+          <div class="overlay">
+            <h4>Cloud Innovation</h4>
+            <p>Accelerate your growth with seamless cloud integration and DevOps automation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poster 3 -->
+      <div class="col-md-6">
+        <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=80');">
+          <div class="overlay">
+            <h4>Cybersecurity Shield</h4>
+            <p>Safeguarding your data and business integrity with next-gen protection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Poster 4 -->
+      <div class="col-md-6">
+        <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80');">
+          <div class="overlay">
+            <h4>AI & Analytics</h4>
+            <p>Turning complex data into actionable intelligence for smarter decisions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Explore More Button -->
+<div class="text-center mt-5" id="exploreMoreBtn">
+  <button class="btn btn-explore px-4 py-2">
+    Explore More Solutions <i class="fa-solid fa-arrow-down ms-2"></i>
+  </button>
+</div>
+
+<!-- Hidden Extra Solutions (Initially Hidden) -->
+<div class="extra-solutions-container mt-4 d-none" id="extraSolutions">
+  <div class="row justify-content-center g-4">
+    <!-- Poster 5 -->
+    <div class="col-md-5">
+      <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg?auto=compress&cs=tinysrgb&w=900');">
+        <div class="overlay">
+          <h4>FinTech Automation</h4>
+          <p>Streamlining financial operations with secure, AI-driven automation systems.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poster 6 -->
+    <div class="col-md-5">
+      <div class="solution-card" data-aos="fade-up" style="background-image:url('https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=900');">
+        <div class="overlay">
+          <h4>Healthcare Innovation</h4>
+          <p>Empowering medical organizations through advanced data management and telehealth platforms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Show Less Button -->
+  <div class="text-center mt-4">
+    <button class="btn btn-less px-4 py-2">
+      Show Less <i class="fa-solid fa-arrow-up ms-2"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ✅ STYLES -->
+<style>
+.btn-explore, .btn-less {
+  background: linear-gradient(135deg, #6C63FF, #9A8FFF);
+  color: #fff;
+  font-weight: 500;
+  border-radius: 30px;
+  border: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 18px rgba(108,99,255,0.3);
+}
+
+/* 🌟 Glowing + Pulse Effect for Explore More */
+.btn-explore {
+  position: relative;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+.btn-explore:hover, .btn-less:hover {
+  background: linear-gradient(135deg, #5b52e7, #8476ff);
+  transform: translateY(-3px);
+  color: #fff;
+  box-shadow: 0 0 25px rgba(108,99,255,0.6);
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(108,99,255,0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px 10px rgba(108,99,255,0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(108,99,255,0.4);
+  }
+}
+
+.extra-solutions-container {
+  animation: fadeSlideUp 1s ease;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<!-- ✅ SCRIPT -->
+<script>
+const exploreBtn = document.querySelector('#exploreMoreBtn button');
+const extraSolutions = document.getElementById('extraSolutions');
+const lessBtn = document.querySelector('.btn-less');
+
+exploreBtn.addEventListener('click', () => {
+  extraSolutions.classList.remove('d-none');
+  exploreBtn.parentElement.style.display = 'none';
+  AOS.refresh();
+  window.scrollTo({ top: extraSolutions.offsetTop - 150, behavior: 'smooth' });
+});
+
+lessBtn.addEventListener('click', () => {
+  extraSolutions.classList.add('d-none');
+  exploreBtn.parentElement.style.display = 'block';
+  window.scrollTo({ top: exploreBtn.offsetTop - 200, behavior: 'smooth' });
+});
+</script>
+ 
+</section>
+
+<!-- ✅ STYLES -->
+<style>
+.text-purple { color:#6C63FF; }
+
+.solution-card {
+  position:relative;
+  height:300px;
+  border-radius:20px;
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+  transition:all .6s ease;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  cursor:pointer;
+}
+.solution-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(108,99,255,0.8), rgba(255,255,255,0));
+  opacity:0.9;
+  transition:opacity .4s ease;
+}
+.solution-card .overlay {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:25px;
+  color:white;
+  text-align:left;
+  z-index:2;
+  transition:transform .5s ease;
+}
+.solution-card:hover {
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 15px 35px rgba(108,99,255,0.3);
+}
+.solution-card:hover::before {
+  opacity:1;
+}
+.solution-card:hover .overlay {
+  transform:translateY(-10px);
+}
+.solution-card h4 {
+  font-weight:700;
+  font-size:1.4rem;
+}
+.solution-card p {
+  font-size:0.95rem;
+  opacity:0.9;
+}
+@media (max-width:767px){
+  .solution-card { height:250px; }
+}
+</style>
+
+<!-- ✅ AOS INIT (if not added already) -->
+<script>
+  AOS.init({
+    duration:1000,
+    once:true
+  });
+</script>
+<!-- ✅ PART 5: PORTFOLIO / CASE STUDIES -->
+<!-- ✅ PORTFOLIO SECTION -->
+<section class="portfolio-section py-5" id="portfolio" style="background:#f9f9ff;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3 text-purple">Our Portfolio</h2>
+    <p class="text-muted mb-5">Explore some of our recent projects that demonstrate innovation and technical excellence.</p>
+
+    <div class="row g-4" id="portfolioProjects">
+
+      <!-- Project 1 -->
+      <div class="col-md-4">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://plus.unsplash.com/premium_photo-1678565999332-1cde462f7b24?auto=format&fit=crop&q=60&w=500" alt="">
+          <div class="overlay">
+            <h5>Corporate Website</h5>
+            <p>Web Development</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">Corporate Website Development</h6>
+            <p class="text-muted small mb-3">A sleek, fully responsive corporate website showcasing modern branding, SEO optimization, and smooth animations.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">Website Design</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova%20Team,%20I'm%20interested%20in%20a%20Corporate%20Website%20like%20this." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="col-md-4">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="">
+          <div class="overlay">
+            <h5>AI Dashboard</h5>
+            <p>Data Analytics</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">AI Dashboard for Business Insights</h6>
+            <p class="text-muted small mb-3">An intelligent analytics dashboard that visualizes data trends using real-time AI models and performance metrics.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">Data Analytics</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova%20Team,%20I'd%20like%20an%20AI%20Dashboard%20like%20this." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="col-md-4">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=800&q=80" alt="">
+          <div class="overlay">
+            <h5>Cloud Infrastructure</h5>
+            <p>Cloud Solutions</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">Scalable Cloud Infrastructure</h6>
+            <p class="text-muted small mb-3">A reliable and scalable cloud environment with robust security, load balancing, and automated deployment systems.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">Cloud Solutions</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova,%20I'm%20interested%20in%20Cloud%20Infrastructure%20solutions." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="col-md-4 hidden-project">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://images.unsplash.com/photo-1601972602237-8c79241e468b?auto=format&fit=crop&q=60&w=500" alt="">
+          <div class="overlay">
+            <h5>Mobile App</h5>
+            <p>App Development</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">Cross-Platform Mobile App</h6>
+            <p class="text-muted small mb-3">A seamless and interactive mobile app offering high performance and modern UI across platforms.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">App Development</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova,%20I%20want%20to%20develop%20a%20mobile%20app%20like%20this%20one." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="col-md-4 hidden-project">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://plus.unsplash.com/premium_photo-1663050681752-4c95effcca58?auto=format&fit=crop&q=60&w=500" alt="">
+          <div class="overlay">
+            <h5>Cyber Defense System</h5>
+            <p>Security</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">Cyber Defense & Threat Detection</h6>
+            <p class="text-muted small mb-3">Advanced cybersecurity solutions that monitor threats using AI-powered defense algorithms.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">Cybersecurity</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova,%20I'd%20like%20Cyber%20Defense%20solutions%20for%20my%20business." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="col-md-4 hidden-project">
+        <div class="portfolio-card" data-aos="fade-up">
+          <img src="https://media.istockphoto.com/id/2061754787/photo/businesswoman-working-in-futuristic-office.jpg?s=612x612&w=0&k=20&c=-u3oc2lUbb6Y9KBywWy-0NAzkVuKntxyWPfiZ1-Ig8M=" alt="">
+          <div class="overlay">
+            <h5>UI/UX Redesign</h5>
+            <p>Design</p>
+            <button class="btn-modern view-details-btn">View Details</button>
+          </div>
+        </div>
+        <div class="portfolio-details mt-3 d-none">
+          <div class="details-box p-3">
+            <h6 class="fw-bold text-purple mb-2">UI/UX Redesign for Modern Experience</h6>
+            <p class="text-muted small mb-3">A redesign improving usability, color harmony, and navigation to enhance the user experience.</p>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <span class="badge bg-light text-dark border">UI/UX Design</span>
+              <a href="https://wa.me/923001234567?text=Hi%20Technova,%20I'm%20interested%20in%20a%20UI/UX%20redesign%20like%20this." class="btn-modern-small mt-2">Request Similar Project</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Show More / Less Button -->
+    <div class="mt-5">
+      <button class="btn-modern-large" id="showMoreBtn">Show More Projects</button>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ STYLES -->
+<style>
+.text-purple { color:#6C63FF; }
+
+/* Modern Gradient Buttons */
+.btn-modern, .btn-modern-small {
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.35s ease;
+  background: linear-gradient(135deg, #6C63FF, #9A8FFF);
+  color: #fff !important;
+  border: none;
+}
+.btn-modern:hover, .btn-modern-small:hover {
+  background: linear-gradient(135deg, #5A52FF, #8478FF);
+  box-shadow: 0 0 15px rgba(108,99,255,0.5);
+  transform: translateY(-2px);
+}
+.btn-modern-small {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+}
+
+/* Large main action button */
+.btn-modern-large {
+  background: linear-gradient(135deg, #6C63FF, #9A8FFF);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 40px;
+  font-size: 1.05rem;
+  transition: all 0.35s ease;
+}
+.btn-modern-large:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 25px rgba(108,99,255,0.4);
+}
+
+/* Portfolio Cards */
+.portfolio-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all .5s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+.portfolio-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.portfolio-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(108,99,255,0.85);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .5s ease, transform .5s ease;
+  text-align: center;
+}
+.portfolio-card:hover img { transform: scale(1.1); }
+.portfolio-card:hover .overlay { opacity: 1; transform: scale(1.02); }
+
+.details-box {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  animation: fadeSlide .5s ease;
+}
+@keyframes fadeSlide {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+.hidden-project {
+  display: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all .6s ease;
+}
+.hidden-project.show {
+  display: block !important;
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+
+<!-- ✅ SCRIPT -->
+<script>
+document.querySelectorAll('.view-details-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const details = btn.closest('.col-md-4').querySelector('.portfolio-details');
+    details.classList.toggle('d-none');
+    btn.textContent = details.classList.contains('d-none') ? 'View Details' : 'Hide Details';
+  });
+});
+
+const showMoreBtn = document.getElementById('showMoreBtn');
+const hiddenProjects = document.querySelectorAll('.hidden-project');
+
+showMoreBtn.addEventListener('click',()=>{
+  const isExpanded = showMoreBtn.textContent.includes('Less');
+  hiddenProjects.forEach(card=>{
+    if(isExpanded){
+      card.classList.remove('show');
+      setTimeout(()=>card.style.display='none',300);
+    } else {
+      card.style.display='block';
+      setTimeout(()=>card.classList.add('show'),10);
+    }
+  });
+  showMoreBtn.textContent = isExpanded ? 'Show More Projects' : 'Show Less';
+});
+</script>
+
+
+<!-- ✅ NEXORA GLOBAL FOOTER -->
+<footer class="nexora-footer mt-5">
+  <div class="footer-bg-glow"></div>
+
+  <div class="footer-top py-5 position-relative">
+    <div class="container">
+      <div class="row gy-4">
+        
+        <!-- Company Info -->
+        <div class="col-md-4">
+          <div class="footer-logo mb-3 d-flex align-items-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/906/906349.png" alt="Nexora Logo" style="height: 45px; margin-right: 10px;">
+            <h5 class="fw-bold text-white mb-0">Technova Solutions</h5>
+          </div>
+          <p class="text-light small pe-4">
+            Empowering businesses through next-generation IT services — where innovation meets precision.
+          </p>
+          <div class="social-links mt-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-2">
+          <h6 class="text-white mb-3 fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="services.html">Services</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="col-md-3">
+          <h6 class="text-white mb-3 fw-semibold">Our Services</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">App Development</a></li>
+            <li><a href="#">UI/UX Design</a></li>
+            <li><a href="#">IT Consulting</a></li>
+            <li><a href="#">Cybersecurity Solutions</a></li>
+            <li><a href="#">AI & Data Analytics</a></li>
+            <li><a href="#">Cloud & DevOps</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-3">
+          <h6 class="text-white mb-3 fw-semibold">Get in Touch</h6>
+          <ul class="list-unstyled text-light small">
+            <li><i class="fas fa-map-marker-alt me-2 text-purple"></i> Karachi, Pakistan</li>
+            <li><i class="fas fa-envelope me-2 text-purple"></i> info@technovasolutions.com</li>
+            <li><i class="fas fa-phone me-2 text-purple"></i> +92 300 1234567</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Divider -->
+  <div class="footer-divider"></div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom text-center py-3">
+    <p class="mb-0 text-light small">
+      © 2025 Technova Solutions — All Rights Reserved. | Designed by Technova Team
+    </p>
+  </div>
+</footer>
+<!-- Elfsight AI Chatbot | Untitled AI Chatbot -->
+ 
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-03d2f2a1-ff52-45d7-a055-a6afafaca362" data-elfsight-app-lazy></div>
+<style>
+.elfsight-app-03d2f2a1-ff52-45d7-a055-a6afafaca362 {
+  position: fixed !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  z-index: 9999 !important;
+}
+</style>
+<!-- ✅ STYLES -->
+<style>
+.nexora-footer {
+  background: #0f0f16;
+  color: #ccc;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🌌 Glowing Background Animation */
+.footer-bg-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(112, 92, 255, 0.15), transparent 70%),
+              radial-gradient(circle at 70% 50%, rgba(171, 142, 255, 0.12), transparent 70%);
+  animation: moveGlow 12s ease-in-out infinite alternate;
+  filter: blur(80px);
+  z-index: 0;
+}
+@keyframes moveGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-10%, 10%) scale(1.1); }
+  100% { transform: translate(10%, -10%) scale(1); }
+}
+
+/* Top Area */
+.footer-top {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-top h6 {
+  letter-spacing: 0.3px;
+  font-size: 1rem;
+}
+
+.footer-top ul li {
+  margin-bottom: 8px;
+}
+
+.footer-top ul li a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-top ul li a:hover {
+  color: #b49dff;
+}
+
+.footer-logo h5 {
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+
+.social-links a {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 34px;
+  margin-right: 8px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.social-links a:hover {
+  background: #6c63ff;
+  transform: translateY(-3px);
+}
+
+.text-purple { color: #a995ff; }
+
+/* 🌈 Animated Divider */
+.footer-divider {
+  height: 4px;
+  background: linear-gradient(90deg, #6c63ff, #9d8bff, #6c63ff, #b6a1ff);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  box-shadow: 0 0 12px rgba(155, 132, 255, 0.3);
+  opacity: 0.9;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  background: #0b0b12;
+  color: #aaa;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  position: relative;
+  z-index: 2;
+}
+.footer-bottom a {
+  color: #9d8bff;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .footer-top {
+    text-align: center;
+  }
+  .social-links a {
+    margin: 5px;
+  }
+}
+</style>
+
+
+
+<!-- ✅ FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</body>
+</html>
